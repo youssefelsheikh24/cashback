@@ -25,34 +25,41 @@ export default function VideoCard({ video, large = false }) {
         onClick={() => setOpen(true)}
       >
         {/* Thumbnail / Image Preview */}
-        <div className="relative overflow-hidden aspect-video bg-gradient-to-br from-neutral-900 via-neutral-800 to-black flex items-center justify-center">
+        <div className="relative overflow-hidden aspect-video bg-neutral-950 flex items-center justify-center">
           {posterUrl ? (
-            <img
-              src={posterUrl}
-              alt={video.title || 'Video project'}
-              className="w-full h-full object-cover transition-transform duration-700 ease-out md:group-hover:scale-105"
-              loading="lazy"
-              onError={handleImageError}
-            />
+            <>
+              {/* Ambient blurred backdrop matching image colors */}
+              <img
+                src={posterUrl}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover blur-xl opacity-40 scale-110 pointer-events-none"
+              />
+              {/* Main clear image — displayed at its full uncropped size within the frame */}
+              <img
+                src={posterUrl}
+                alt="Video project"
+                className="relative z-10 max-w-full max-h-full object-contain transition-transform duration-700 ease-out md:group-hover:scale-105"
+                loading="lazy"
+                onError={handleImageError}
+              />
+            </>
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-neutral-900 via-neutral-800 to-black" />
           )}
 
           {/* Subtle dark overlay */}
-          <div className="absolute inset-0 bg-black/30 md:bg-black/20 md:group-hover:bg-black/50 transition-colors duration-300" />
-
-
+          <div className="absolute inset-0 z-20 bg-black/20 md:bg-black/10 md:group-hover:bg-black/40 transition-colors duration-300 pointer-events-none" />
 
           {/* Duration */}
           {video.duration && (
-            <span className="absolute top-3 right-3 text-[10px] font-mono text-white/80 bg-black/60 px-2 py-0.5 rounded-full" style={{ ['--fg-rgb']: '255 255 255' }}>
+            <span className="absolute top-3 right-3 z-30 text-[10px] font-mono text-white/80 bg-black/60 px-2 py-0.5 rounded-full" style={{ ['--fg-rgb']: '255 255 255' }}>
               {video.duration}
             </span>
           )}
 
           {/* Centered Play button overlay */}
-          {/* On Desktop: Fades in on hover; On Mobile: Large centered play button always visible */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none">
             <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-white/90 bg-black/50 backdrop-blur-md flex items-center justify-center text-white shadow-xl shadow-black/40 md:opacity-0 md:group-hover:opacity-100 md:scale-90 md:group-hover:scale-100 group-hover:border-brand-red group-hover:bg-brand-red/80 transition-all duration-300 ease-out">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white">
                 <polygon points="5 3 19 12 5 21 5 3" />
@@ -90,4 +97,3 @@ export default function VideoCard({ video, large = false }) {
     </>
   )
 }
-
