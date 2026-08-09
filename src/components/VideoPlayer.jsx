@@ -57,8 +57,10 @@ export default function VideoPlayer({
         muted={muted}
         loop={loop}
         playsInline={playsInline}
-        controlsList="nodownload"
+        controlsList="nodownload noplaybackrate noremoteplayback"
+        disablePictureInPicture={true}
         onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
         onPlay={(e) => { handlePlay(e); logDevEvent('playing') }}
         onLoadStart={() => logDevEvent('loadstart')}
         onLoadedMetadata={() => logDevEvent('loadedmetadata')}
@@ -67,20 +69,27 @@ export default function VideoPlayer({
         onWaiting={() => logDevEvent('waiting')}
         onStalled={() => logDevEvent('stalled')}
         onError={(e) => logDevEvent('error', e)}
-        className={`absolute inset-0 w-full h-full object-cover overflow-hidden pointer-events-none ${className}`}
+        className={`absolute inset-0 w-full h-full object-cover overflow-hidden pointer-events-none select-none ${className}`}
       />
     )
   }
 
-  // Native Video Player with complete Controls (Interactive Timeline / Scrubber, Timer, Volume, Fullscreen)
+  // Native Video Player with complete Controls (Download disabled, Picture-in-Picture disabled, Right-click disabled)
   return (
-    <div className={`video-ratio overflow-hidden ${className}`} style={rounded ? undefined : { borderRadius: 0 }}>
+    <div
+      className={`video-ratio overflow-hidden select-none ${className}`}
+      style={rounded ? undefined : { borderRadius: 0 }}
+      onContextMenu={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
+    >
       <video
         src={resolvedSrc}
         poster={resolvedPoster || undefined}
         controls
-        controlsList="nodownload"
+        controlsList="nodownload noplaybackrate noremoteplayback"
+        disablePictureInPicture={true}
         onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
         autoPlay={autoPlay}
         muted={muted}
         loop={loop}
@@ -92,7 +101,7 @@ export default function VideoPlayer({
         onWaiting={(e) => logDevEvent('waiting', e)}
         onStalled={(e) => logDevEvent('stalled', e)}
         onError={(e) => logDevEvent('error', e)}
-        className="absolute inset-0 w-full h-full object-contain bg-black"
+        className="absolute inset-0 w-full h-full object-contain bg-black select-none"
       />
     </div>
   )

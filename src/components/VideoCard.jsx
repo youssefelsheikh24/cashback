@@ -20,9 +20,11 @@ export default function VideoCard({ video, large = false }) {
   return (
     <>
       <div
-        className={`group relative cursor-pointer card-hover border border-white/10 overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 ${large ? 'col-span-2 row-span-2' : ''}`}
+        className={`group relative cursor-pointer card-hover border border-white/10 overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl hover:shadow-brand-red/10 transition-all duration-300 select-none ${large ? 'col-span-2 row-span-2' : ''}`}
         style={{ background: 'rgb(var(--surface2-rgb))' }}
         onClick={() => setOpen(true)}
+        onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
       >
         {/* Thumbnail / Image Preview */}
         <div className="relative overflow-hidden aspect-video bg-neutral-950 flex items-center justify-center">
@@ -33,15 +35,18 @@ export default function VideoCard({ video, large = false }) {
                 src={posterUrl}
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover blur-xl opacity-40 scale-110 pointer-events-none"
+                className="absolute inset-0 w-full h-full object-cover blur-xl opacity-40 scale-110 pointer-events-none select-none"
+                onDragStart={(e) => e.preventDefault()}
               />
               {/* Main clear image — displayed at its full uncropped size within the frame */}
               <img
                 src={posterUrl}
                 alt="Video project"
-                className="relative z-10 max-w-full max-h-full object-contain transition-transform duration-700 ease-out md:group-hover:scale-105"
+                className="relative z-10 max-w-full max-h-full object-contain transition-transform duration-700 ease-out md:group-hover:scale-105 select-none"
                 loading="lazy"
                 onError={handleImageError}
+                onDragStart={(e) => e.preventDefault()}
+                onContextMenu={(e) => e.preventDefault()}
               />
             </>
           ) : (
