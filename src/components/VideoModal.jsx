@@ -23,7 +23,7 @@ export default function VideoModal({ video, onClose }) {
       if (modalRef.current && modalRef.current.contains(iframe)) return
       try {
         const src = iframe.src
-        if (src && (src.includes('drive.google.com') || src.includes('youtube.com'))) {
+        if (src && src.includes('youtube.com')) {
           iframe.src = src
         }
       } catch (err) {

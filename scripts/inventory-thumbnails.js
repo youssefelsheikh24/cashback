@@ -34,6 +34,7 @@ export function deriveCategoryFolder(srcUrl, categoryName) {
     const rawCat = parts[1]
     if (rawCat === 'jelwery') return 'jewelry'
     if (rawCat === 'automative') return 'automotive'
+    if (rawCat === 'furntiure') return 'furniture'
     return rawCat.toLowerCase()
   }
 

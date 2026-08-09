@@ -69,6 +69,8 @@ export default function Home() {
             muted
             loop
             playsInline
+            controlsList="nodownload"
+            onContextMenu={(e) => e.preventDefault()}
             preload="auto"
             className="hidden sm:block absolute inset-0 w-full h-full object-cover scale-[1.02]"
           />
@@ -80,6 +82,8 @@ export default function Home() {
             muted
             loop
             playsInline
+            controlsList="nodownload"
+            onContextMenu={(e) => e.preventDefault()}
             preload="auto"
             className="block sm:hidden absolute inset-0 w-full h-full object-cover scale-[1.02]"
           />

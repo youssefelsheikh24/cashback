@@ -74,12 +74,13 @@ export default function Portfolio() {
   }
 
   const featuredAllCategories = [
-    'Real Estate',
-    'Grand Openings',
-    'Events',
     'Automotive',
-    'Restaurants',
+    'Real Estate',
     'Medical Content',
+    'Furniture',
+    'Events',
+    'Restaurants',
+    'Jewelry',
     'Making'
   ]
 
