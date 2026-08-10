@@ -98,6 +98,10 @@ export const videos = [
   { id: 1101, poster: 'https://media.cashback.marketing/thumbnails/commercial/d-7.webp', category: 'Commercial', tag: 'COMMERCIAL', src: 'https://media.cashback.marketing/videos/commercial/d-7.mp4' },
   { id: 1102, poster: 'https://media.cashback.marketing/thumbnails/commercial/final-vodafone-2-1.webp', category: 'Commercial', tag: 'COMMERCIAL', src: 'https://media.cashback.marketing/videos/commercial/final%20-%20vodafone%202_1.mp4' },
   { id: 1103, poster: 'https://media.cashback.marketing/thumbnails/commercial/plane-draft.webp', category: 'Commercial', tag: 'COMMERCIAL', src: 'https://media.cashback.marketing/videos/commercial/plane%20draft.mp4' },
+  { id: 1104, poster: 'https://media.cashback.marketing/thumbnails/commercial/b-visuals-2.webp', category: 'Commercial', tag: 'COMMERCIAL', src: 'https://media.cashback.marketing/videos/commercial/B-visuals%202.mp4' },
+  { id: 1105, poster: 'https://media.cashback.marketing/thumbnails/commercial/b-visuals.webp', category: 'Commercial', tag: 'COMMERCIAL', src: 'https://media.cashback.marketing/videos/commercial/B-visuals.mp4' },
+  { id: 1106, poster: 'https://media.cashback.marketing/thumbnails/commercial/balance-4.webp', category: 'Commercial', tag: 'COMMERCIAL', src: 'https://media.cashback.marketing/videos/commercial/Balance%204.mp4' },
+  { id: 1107, poster: 'https://media.cashback.marketing/thumbnails/commercial/vodafone-egypt.webp', category: 'Commercial', tag: 'COMMERCIAL', src: 'https://media.cashback.marketing/videos/commercial/Vodafone%20Egypt.mp4' },
 
   // Educational Content
   { id: 401, poster: 'https://media.cashback.marketing/thumbnails/educational-content/el-menshawy-reel-1-1-1.webp', category: 'Educational Content', tag: 'EDUCATIONAL CONTENT', src: 'https://media.cashback.marketing/videos/educational-content/El%20menshawy%20Reel%201_1_1.mp4' },
@@ -122,6 +126,9 @@ export const videos = [
   { id: 1302, poster: 'https://media.cashback.marketing/thumbnails/cafes/kanto-cafe-2.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/Kanto%20Cafe%202.mp4' },
   { id: 1303, poster: 'https://media.cashback.marketing/thumbnails/cafes/kanto-cafe.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/Kanto%20Cafe.MP4' },
   { id: 1304, poster: 'https://media.cashback.marketing/thumbnails/cafes/swell-lake.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/SWELL%20LAKE.mp4' },
+
+  // Grand Openings
+  { id: 1401, poster: 'https://media.cashback.marketing/thumbnails/restaurant/crinkle-1.webp', category: 'Grand Openings', tag: 'GRAND OPENINGS', src: 'https://media.cashback.marketing/videos/restaurant/%D9%83%D8%B1%D9%8A%D9%86%D9%83%D9%84_1.mp4' },
 ]
 
 // ── Media URL helpers ──
@@ -159,7 +166,6 @@ export const categories = [
   'Educational Content',
   'Grand Openings',
   'Furniture',
-  'Engineering',
   'Events',
   'Restaurants',
   'Fitness & Gyms',
@@ -178,7 +184,6 @@ export const categoriesAr = {
   'Educational Content': 'المحتوى التعليمي',
   'Grand Openings': 'الافتتاحات والتغطيات',
   'Furniture': 'الأثاث والديكور',
-  'Engineering': 'الهندسة والمقاولات',
   'Events': 'الفعاليات والمهرجانات',
   'Restaurants': 'المطاعم',
   'Fitness & Gyms': 'اللياقة والأندية الرياضية',
