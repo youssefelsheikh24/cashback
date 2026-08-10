@@ -7,6 +7,11 @@ export const videos = [
   { id: 605, poster: 'https://media.cashback.marketing/thumbnails/automotive/proooo-1.webp', category: 'Automotive', tag: 'AUTOMOTIVE', src: 'https://media.cashback.marketing/videos/automative/proooo_1.mp4' },
   { id: 601, poster: 'https://media.cashback.marketing/thumbnails/automotive/19-1.webp', category: 'Automotive', src: 'https://media.cashback.marketing/videos/automative/19_1.mp4' },
   { id: 602, poster: 'https://media.cashback.marketing/thumbnails/automotive/c-4-1.webp', category: 'Automotive', src: 'https://media.cashback.marketing/videos/automative/c-4_1.mp4' },
+  { id: 606, poster: 'https://media.cashback.marketing/thumbnails/automotive/stereo-1.webp', category: 'Automotive', tag: 'AUTOMOTIVE', src: 'https://media.cashback.marketing/videos/automative/Stereo(1).mp4' },
+  { id: 607, poster: 'https://media.cashback.marketing/thumbnails/automotive/4.webp', category: 'Automotive', tag: 'AUTOMOTIVE', src: 'https://media.cashback.marketing/videos/automative/4.MP4' },
+  { id: 608, poster: 'https://media.cashback.marketing/thumbnails/automotive/img-7031.webp', category: 'Automotive', tag: 'AUTOMOTIVE', src: 'https://media.cashback.marketing/videos/automative/IMG_7031.MP4' },
+  { id: 609, poster: 'https://media.cashback.marketing/thumbnails/automotive/finsh-222-1.webp', category: 'Automotive', tag: 'AUTOMOTIVE', src: 'https://media.cashback.marketing/videos/automative/finsh-222_1.mp4' },
+  { id: 610, poster: 'https://media.cashback.marketing/thumbnails/automotive/z-prob4.webp', category: 'Automotive', tag: 'AUTOMOTIVE', src: 'https://media.cashback.marketing/videos/automative/z_prob4.MP4' },
 
   // Real Estate
   { id: 101, poster: 'https://media.cashback.marketing/thumbnails/real-estate/ag-group-1.webp', category: 'Real Estate', tag: 'REAL ESTATE', src: 'https://media.cashback.marketing/videos/real-estate/AG%20GROUP_1.mp4' },
@@ -19,6 +24,9 @@ export const videos = [
   { id: 110, poster: 'https://media.cashback.marketing/thumbnails/real-estate/i-nvestment-2.webp', category: 'Real Estate', tag: 'REAL ESTATE', src: 'https://media.cashback.marketing/videos/real-estate/i%20nvestment%202.mp4' },
   { id: 111, poster: 'https://media.cashback.marketing/thumbnails/real-estate/i-investment-3.webp', category: 'Real Estate', tag: 'REAL ESTATE', src: 'https://media.cashback.marketing/videos/real-estate/i%20investment%203.mp4' },
   { id: 112, poster: 'https://media.cashback.marketing/thumbnails/real-estate/capital-care.webp', category: 'Real Estate', tag: 'REAL ESTATE', src: 'https://media.cashback.marketing/videos/real-estate/capital%20care.mp4' },
+  { id: 113, poster: 'https://media.cashback.marketing/thumbnails/real-estate/r-2-1.webp', category: 'Real Estate', tag: 'REAL ESTATE', src: 'https://media.cashback.marketing/videos/real-estate/R-2_1.mp4' },
+  { id: 114, poster: 'https://media.cashback.marketing/thumbnails/real-estate/mhd-r-1-1.webp', category: 'Real Estate', tag: 'REAL ESTATE', src: 'https://media.cashback.marketing/videos/real-estate/MHD%20R-1_1.mp4' },
+  { id: 115, poster: 'https://media.cashback.marketing/thumbnails/real-estate/green-plaza-reel-2-1.webp', category: 'Real Estate', tag: 'REAL ESTATE', src: 'https://media.cashback.marketing/videos/real-estate/Green%20Plaza%20reel%202_1.mp4' },
 
   // Furniture
   { id: 1001, poster: 'https://media.cashback.marketing/thumbnails/furniture/waa1.webp', category: 'Furniture', tag: 'FURNITURE', src: 'https://media.cashback.marketing/videos/furntiure/waa1.mp4' },
@@ -27,6 +35,9 @@ export const videos = [
   { id: 1004, poster: 'https://media.cashback.marketing/thumbnails/furniture/decoria-designs-1-2.webp', category: 'Furniture', tag: 'FURNITURE', src: 'https://media.cashback.marketing/videos/furntiure/DECORIA%20DESIGNS%201%20(2).mp4' },
   { id: 1005, poster: 'https://media.cashback.marketing/thumbnails/furniture/c-2.webp', category: 'Furniture', tag: 'FURNITURE', src: 'https://media.cashback.marketing/videos/furntiure/c-2.mp4' },
   { id: 1006, poster: 'https://media.cashback.marketing/thumbnails/furniture/bjb.webp', category: 'Furniture', tag: 'FURNITURE', src: 'https://media.cashback.marketing/videos/furntiure/bjb.mp4' },
+  { id: 1007, poster: 'https://media.cashback.marketing/thumbnails/furniture/111-1.webp', category: 'Furniture', tag: 'FURNITURE', src: 'https://media.cashback.marketing/videos/furntiure/111_1.mp4' },
+  { id: 1008, poster: 'https://media.cashback.marketing/thumbnails/furniture/durf-2-1.webp', category: 'Furniture', tag: 'FURNITURE', src: 'https://media.cashback.marketing/videos/furntiure/durf%202_1.mp4' },
+  { id: 1009, poster: 'https://media.cashback.marketing/thumbnails/furniture/durf-4-1.webp', category: 'Furniture', tag: 'FURNITURE', src: 'https://media.cashback.marketing/videos/furntiure/durf%204_1.mp4' },
 
   // Events
   { id: 501, poster: 'https://media.cashback.marketing/thumbnails/events/event-2-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/Event%20(2)_1.mp4' },
@@ -42,6 +53,10 @@ export const videos = [
   { id: 513, poster: 'https://media.cashback.marketing/thumbnails/events/sa7ra2-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/sa7ra2_1.mp4' },
   { id: 515, poster: 'https://media.cashback.marketing/thumbnails/events/we-1-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/we_1_1.mp4' },
   { id: 516, poster: 'https://media.cashback.marketing/thumbnails/events/zwzawyy-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/zwzawyy_1.mp4' },
+  { id: 517, poster: 'https://media.cashback.marketing/thumbnails/events/swell-lake-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/SWELL%20LAKE_1.mp4' },
+  { id: 518, poster: 'https://media.cashback.marketing/thumbnails/events/gouzem2-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/gouzem2_1.mp4' },
+  { id: 519, poster: 'https://media.cashback.marketing/thumbnails/events/unimack-day-2-1-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/unimack%20day%202_1_1.mp4' },
+  { id: 520, poster: 'https://media.cashback.marketing/thumbnails/events/unimack-day-1-2-1-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/unimack-day-1-2_1_1.mp4' },
 
   // Restaurants
   { id: 701, poster: 'https://media.cashback.marketing/thumbnails/restaurant/treee.webp', category: 'Restaurants', src: 'https://media.cashback.marketing/videos/restaurant/treee.mp4' },
@@ -72,29 +87,56 @@ export const videos = [
   { id: 807, poster: 'https://media.cashback.marketing/thumbnails/jewelry/r-8.webp', category: 'Jewelry', tag: 'JEWELRY', src: 'https://media.cashback.marketing/videos/jelwery/r-8.mp4' },
   { id: 808, poster: 'https://media.cashback.marketing/thumbnails/jewelry/r-9.webp', category: 'Jewelry', tag: 'JEWELRY', src: 'https://media.cashback.marketing/videos/jelwery/r-9.mp4' },
 
-  // Making
-  { id: 901, poster: 'https://media.cashback.marketing/thumbnails/making/11-1.webp', category: 'Making', tag: 'MAKING', src: 'https://media.cashback.marketing/videos/making/11_1.mp4' },
-  { id: 902, poster: 'https://media.cashback.marketing/thumbnails/making/omg-1-1.webp', category: 'Making', tag: 'MAKING', src: 'https://media.cashback.marketing/videos/making/OMG%201_1.mp4' },
-  { id: 903, poster: 'https://media.cashback.marketing/thumbnails/making/bashek-1.webp', category: 'Making', tag: 'MAKING', src: 'https://media.cashback.marketing/videos/making/bashek_1.mp4' },
-  { id: 904, poster: 'https://media.cashback.marketing/thumbnails/making/jagwar-1.webp', category: 'Making', tag: 'MAKING', src: 'https://media.cashback.marketing/videos/making/jagwar_1.mp4' },
-  { id: 905, poster: 'https://media.cashback.marketing/thumbnails/making/making-2-1.webp', category: 'Making', tag: 'MAKING', src: 'https://media.cashback.marketing/videos/making/making%202_1.mp4' },
-  { id: 906, poster: 'https://media.cashback.marketing/thumbnails/making/making-masla7et-el-darayeb-1.webp', category: 'Making', tag: 'MAKING', src: 'https://media.cashback.marketing/videos/making/making%20masla7et%20el%20darayeb_1.mp4' },
-
   // Medical Content
   { id: 201, poster: 'https://media.cashback.marketing/thumbnails/medical-content/dental-lab-1-1.webp', category: 'Medical Content', tag: 'MEDICAL CONTENT', src: 'https://media.cashback.marketing/videos/medical-content/dental%20lab%201_1.mp4' },
   { id: 202, poster: 'https://media.cashback.marketing/thumbnails/medical-content/dental-lab-reel-2-1.webp', category: 'Medical Content', tag: 'MEDICAL CONTENT', src: 'https://media.cashback.marketing/videos/medical-content/dental%20lab%20reel%202_1.mp4' },
   { id: 203, poster: 'https://media.cashback.marketing/thumbnails/medical-content/dr-nouran-edit-2.webp', category: 'Medical Content', tag: 'MEDICAL CONTENT', src: 'https://media.cashback.marketing/videos/medical-content/dr%20nouran%20edit%202-.mp4' },
   { id: 204, poster: 'https://media.cashback.marketing/thumbnails/medical-content/dr.webp', category: 'Medical Content', tag: 'MEDICAL CONTENT', src: 'https://media.cashback.marketing/videos/medical-content/dr.mp4' },
   { id: 205, poster: 'https://media.cashback.marketing/thumbnails/medical-content/gemy-reel-1-3-1.webp', category: 'Medical Content', tag: 'MEDICAL CONTENT', src: 'https://media.cashback.marketing/videos/medical-content/gemy%20reel%201-3_1.mp4' },
+
+  // Commercial
+  { id: 1101, poster: 'https://media.cashback.marketing/thumbnails/commercial/d-7.webp', category: 'Commercial', tag: 'COMMERCIAL', src: 'https://media.cashback.marketing/videos/commercial/d-7.mp4' },
+  { id: 1102, poster: 'https://media.cashback.marketing/thumbnails/commercial/final-vodafone-2-1.webp', category: 'Commercial', tag: 'COMMERCIAL', src: 'https://media.cashback.marketing/videos/commercial/final%20-%20vodafone%202_1.mp4' },
+  { id: 1103, poster: 'https://media.cashback.marketing/thumbnails/commercial/plane-draft.webp', category: 'Commercial', tag: 'COMMERCIAL', src: 'https://media.cashback.marketing/videos/commercial/plane%20draft.mp4' },
+
+  // Educational Content
+  { id: 401, poster: 'https://media.cashback.marketing/thumbnails/educational-content/el-menshawy-reel-1-1-1.webp', category: 'Educational Content', tag: 'EDUCATIONAL CONTENT', src: 'https://media.cashback.marketing/videos/educational-content/El%20menshawy%20Reel%201_1_1.mp4' },
+  { id: 402, poster: 'https://media.cashback.marketing/thumbnails/educational-content/mr-abdel.webp', category: 'Educational Content', tag: 'EDUCATIONAL CONTENT', src: 'https://media.cashback.marketing/videos/educational-content/mr%20abdel%20.mp4' },
+  { id: 403, poster: 'https://media.cashback.marketing/thumbnails/educational-content/mr-ahmed-nasser-1-1.webp', category: 'Educational Content', tag: 'EDUCATIONAL CONTENT', src: 'https://media.cashback.marketing/videos/educational-content/mr%20ahmed%20nasser_1_1.mp4' },
+  { id: 404, poster: 'https://media.cashback.marketing/thumbnails/educational-content/mr-history.webp', category: 'Educational Content', tag: 'EDUCATIONAL CONTENT', src: 'https://media.cashback.marketing/videos/educational-content/mr%20history.mp4' },
+  { id: 405, poster: 'https://media.cashback.marketing/thumbnails/educational-content/mr-tarek-final.webp', category: 'Educational Content', tag: 'EDUCATIONAL CONTENT', src: 'https://media.cashback.marketing/videos/educational-content/mr%20tarek%20final.mp4' },
+  { id: 406, poster: 'https://media.cashback.marketing/thumbnails/educational-content/mr-ziad.webp', category: 'Educational Content', tag: 'EDUCATIONAL CONTENT', src: 'https://media.cashback.marketing/videos/educational-content/mr%20ziad.mp4' },
+  { id: 407, poster: 'https://media.cashback.marketing/thumbnails/educational-content/mr-english-edit.webp', category: 'Educational Content', tag: 'EDUCATIONAL CONTENT', src: 'https://media.cashback.marketing/videos/educational-content/mr-english%20edit.mp4' },
+
+  // Fashion
+  { id: 1201, poster: 'https://media.cashback.marketing/thumbnails/fashion/erato-reel-72.webp', category: 'Fashion', tag: 'FASHION', src: 'https://media.cashback.marketing/videos/fashion/ERATO%20REEL%207.2.mp4' },
+  { id: 1202, poster: 'https://media.cashback.marketing/thumbnails/fashion/arrow1.webp', category: 'Fashion', tag: 'FASHION', src: 'https://media.cashback.marketing/videos/fashion/arrow1.mp4' },
+  { id: 1203, poster: 'https://media.cashback.marketing/thumbnails/fashion/camp-1-1.webp', category: 'Fashion', tag: 'FASHION', src: 'https://media.cashback.marketing/videos/fashion/camp_1_1.mp4' },
+  { id: 1204, poster: 'https://media.cashback.marketing/thumbnails/fashion/erato-reel-7-1-1.webp', category: 'Fashion', tag: 'FASHION', src: 'https://media.cashback.marketing/videos/fashion/erato%20reel%207_1_1.mp4' },
+  { id: 1205, poster: 'https://media.cashback.marketing/thumbnails/fashion/soon.webp', category: 'Fashion', tag: 'FASHION', src: 'https://media.cashback.marketing/videos/fashion/soon.mp4' },
+  { id: 1206, poster: 'https://media.cashback.marketing/thumbnails/fashion/testzz.webp', category: 'Fashion', tag: 'FASHION', src: 'https://media.cashback.marketing/videos/fashion/testzz.mp4' },
+  { id: 1207, poster: 'https://media.cashback.marketing/thumbnails/fashion/xcc.webp', category: 'Fashion', tag: 'FASHION', src: 'https://media.cashback.marketing/videos/fashion/xcc.mp4' },
+
+  // Cafés
+  { id: 1301, poster: 'https://media.cashback.marketing/thumbnails/cafes/3.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/3.MP4' },
+  { id: 1302, poster: 'https://media.cashback.marketing/thumbnails/cafes/kanto-cafe-2.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/Kanto%20Cafe%202.mp4' },
+  { id: 1303, poster: 'https://media.cashback.marketing/thumbnails/cafes/kanto-cafe.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/Kanto%20Cafe.MP4' },
+  { id: 1304, poster: 'https://media.cashback.marketing/thumbnails/cafes/swell-lake.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/SWELL%20LAKE.mp4' },
 ]
 
 // ── Media URL helpers ──
-export const thumbUrl = (v) =>
-  v?.poster
-    ? v.poster
-    : v?.youtubeId
-      ? `https://img.youtube.com/vi/${v.youtubeId}/maxresdefault.jpg`
-      : ''
+export const thumbUrl = (v) => {
+  if (v?.poster) {
+    if (typeof v.poster === 'string' && v.poster.includes('media.cashback.marketing/thumbnails/')) {
+      return v.poster.split('media.cashback.marketing')[1]
+    }
+    return v.poster
+  }
+  if (v?.youtubeId) {
+    return `https://img.youtube.com/vi/${v.youtubeId}/maxresdefault.jpg`
+  }
+  return ''
+}
 
 export const embedUrl = (v, { mute = false, loop = false } = {}) => {
   const p = new URLSearchParams({
@@ -110,6 +152,7 @@ export const embedUrl = (v, { mute = false, loop = false } = {}) => {
 
 export const categories = [
   'All',
+  'Commercial',
   'Automotive',
   'Real Estate',
   'Medical Content',
@@ -123,15 +166,12 @@ export const categories = [
   'Cafés',
   'Fashion',
   'Jewelry',
-  'Hotels & Hospitality',
-  'E-commerce',
-  'Healthcare',
-  'Making',
 ]
 
 // Arabic labels for category chips (keyed by English value).
 export const categoriesAr = {
   'All': 'الكل',
+  'Commercial': 'الإعلانات التجارية',
   'Automotive': 'السيارات',
   'Real Estate': 'العقارات',
   'Medical Content': 'المحتوى الطبي',
@@ -145,10 +185,6 @@ export const categoriesAr = {
   'Cafés': 'المقاهي والكافيهات',
   'Fashion': 'الأزياء والملابس',
   'Jewelry': 'المجوهرات والإكسسوارات',
-  'Hotels & Hospitality': 'الفنادق والضيافة',
-  'E-commerce': 'التجارة الإلكترونية',
-  'Healthcare': 'الرعاية الصحية',
-  'Making': 'صناعة المحتوى',
 }
 
 export const stats = [

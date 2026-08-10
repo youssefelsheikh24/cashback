@@ -6,7 +6,7 @@ import { useLang } from '../i18n/LanguageContext'
 export default function VideoCard({ video, large = false }) {
   const { t } = useLang()
   const [open, setOpen] = useState(false)
-  const posterUrl = video?.poster || thumbUrl(video)
+  const posterUrl = thumbUrl(video)
 
   const handleImageError = (e) => {
     if (e.currentTarget.src && e.currentTarget.src.includes('media.cashback.marketing/thumbnails/')) {
@@ -36,6 +36,7 @@ export default function VideoCard({ video, large = false }) {
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full object-cover blur-xl opacity-40 scale-110 pointer-events-none select-none"
+                onError={handleImageError}
                 onDragStart={(e) => e.preventDefault()}
               />
               {/* Main clear image — displayed at its full uncropped size within the frame */}

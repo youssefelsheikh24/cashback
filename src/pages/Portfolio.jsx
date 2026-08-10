@@ -74,6 +74,7 @@ export default function Portfolio() {
   }
 
   const featuredAllCategories = [
+    'Commercial',
     'Automotive',
     'Real Estate',
     'Medical Content',
@@ -81,7 +82,8 @@ export default function Portfolio() {
     'Events',
     'Restaurants',
     'Jewelry',
-    'Making'
+    'Fashion',
+    'Cafés'
   ]
 
   const handleSelectCategory = (cat) => {
@@ -261,31 +263,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* Director's Cut */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6" style={{ background: 'rgb(var(--bg2-rgb))', borderTop: '1px solid rgb(var(--fg-rgb) / 0.06)' }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-10">
-            <div>
-              <p className="text-brand-red text-[10px] tracking-[0.4em] uppercase mb-2">{t('Behind the Scenes', 'خلف الكواليس')}</p>
-              <h2 className="font-bebas text-4xl text-white">{t("DIRECTOR'S CUT", 'نسخة المخرج')}</h2>
-            </div>
-            <span className="hidden sm:block text-xs text-brand-gray uppercase tracking-widest">{t('Extended Reels →', 'أعمال موسّعة →')}</span>
-          </div>
 
-          {/* Horizontal scroll row */}
-          <div className="flex gap-4 overflow-x-auto pb-4" style={{ scrollSnapType: 'x mandatory' }}>
-            {videos.slice(0, 5).map(v => (
-              <div
-                key={v.id}
-                className="flex-shrink-0 w-64 sm:w-72"
-                style={{ scrollSnapAlign: 'start' }}
-              >
-                <VideoCard video={v} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CTA */}
       <section className="py-14 sm:py-20 px-4 text-center">
