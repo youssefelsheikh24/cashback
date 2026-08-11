@@ -50,6 +50,24 @@ export default function VideoCard({ video, large = false }) {
                 onContextMenu={(e) => e.preventDefault()}
               />
             </>
+          ) : video.src ? (
+            <>
+              <video
+                src={`${video.src}#t=0.5`}
+                preload="metadata"
+                muted
+                playsInline
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover blur-xl opacity-40 scale-110 pointer-events-none select-none"
+              />
+              <video
+                src={`${video.src}#t=0.5`}
+                preload="metadata"
+                muted
+                playsInline
+                className="relative z-10 max-w-full max-h-full object-contain transition-transform duration-700 ease-out md:group-hover:scale-105 select-none pointer-events-none"
+              />
+            </>
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-neutral-900 via-neutral-800 to-black" />
           )}

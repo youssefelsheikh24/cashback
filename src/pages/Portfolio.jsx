@@ -83,7 +83,8 @@ export default function Portfolio() {
     'Restaurants',
     'Jewelry',
     'Fashion',
-    'Cafés'
+    'Cafés',
+    'Fitness & Gyms'
   ]
 
   const handleSelectCategory = (cat) => {
@@ -188,8 +189,8 @@ export default function Portfolio() {
           <p className="text-xs text-brand-gray">
             {active === 'All' ? (
               t(
-                <>Showing <span className="text-white font-medium">5 Featured Categories</span> (3 projects each)</>,
-                <>عرض <span className="text-white font-medium">٥ فئات مختارة</span> (٣ مشاريع لكل فئة)</>
+                <>Showing <span className="text-white font-medium">Featured Categories</span> (up to 3 projects each)</>,
+                <>عرض <span className="text-white font-medium">فئات مختارة</span> (حتى ٣ مشاريع لكل فئة)</>
               )
             ) : (
               t(

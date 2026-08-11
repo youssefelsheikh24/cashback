@@ -129,6 +129,11 @@ export const videos = [
 
   // Grand Openings
   { id: 1401, poster: 'https://media.cashback.marketing/thumbnails/restaurant/crinkle-1.webp', category: 'Grand Openings', tag: 'GRAND OPENINGS', src: 'https://media.cashback.marketing/videos/restaurant/%D9%83%D8%B1%D9%8A%D9%86%D9%83%D9%84_1.mp4' },
+
+  // Fitness & Gyms
+  { id: 1501, poster: 'https://media.cashback.marketing/thumbnails/gym/gymz-edit.webp', category: 'Fitness & Gyms', tag: 'FITNESS & GYMS', src: 'https://media.cashback.marketing/videos/gym/GYMZ%20EDIT.mp4' },
+  { id: 1502, poster: 'https://media.cashback.marketing/thumbnails/gym/f-1.webp', category: 'Fitness & Gyms', tag: 'FITNESS & GYMS', src: 'https://media.cashback.marketing/videos/gym/f-1.mp4' },
+  { id: 1503, poster: 'https://media.cashback.marketing/thumbnails/gym/gymzzzzzzzzzz.webp', category: 'Fitness & Gyms', tag: 'FITNESS & GYMS', src: 'https://media.cashback.marketing/videos/gym/gymzzzzzzzzzz.mp4' },
 ]
 
 // ── Media URL helpers ──
