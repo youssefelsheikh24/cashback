@@ -139,9 +139,6 @@ export const videos = [
 // ── Media URL helpers ──
 export const thumbUrl = (v) => {
   if (v?.poster) {
-    if (typeof v.poster === 'string' && v.poster.includes('media.cashback.marketing/thumbnails/')) {
-      return v.poster.split('media.cashback.marketing')[1]
-    }
     return v.poster
   }
   if (v?.youtubeId) {

@@ -9,11 +9,18 @@ export default function VideoCard({ video, large = false }) {
   const posterUrl = thumbUrl(video)
 
   const handleImageError = (e) => {
-    if (e.currentTarget.src && e.currentTarget.src.includes('media.cashback.marketing/thumbnails/')) {
-      const localPath = e.currentTarget.src.split('media.cashback.marketing')[1]
-      if (e.currentTarget.src !== window.location.origin + localPath) {
-        e.currentTarget.src = localPath
-      }
+    const img = e.currentTarget
+    if (img.dataset.failed) {
+      img.style.display = 'none'
+      return
+    }
+    img.dataset.failed = 'true'
+    if (img.src && img.src.includes('media.cashback.marketing/thumbnails/')) {
+      const localPath = img.src.split('media.cashback.marketing')[1]
+      img.src = localPath
+    } else if (img.src && img.src.includes('/thumbnails/')) {
+      const relPath = img.src.substring(img.src.indexOf('/thumbnails/'))
+      img.src = `https://media.cashback.marketing${relPath}`
     }
   }
 
