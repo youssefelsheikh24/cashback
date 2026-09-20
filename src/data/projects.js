@@ -57,6 +57,11 @@ export const videos = [
   { id: 518, poster: 'https://media.cashback.marketing/thumbnails/events/gouzem2-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/gouzem2_1.mp4' },
   { id: 519, poster: 'https://media.cashback.marketing/thumbnails/events/unimack-day-2-1-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/unimack%20day%202_1_1.mp4' },
   { id: 520, poster: 'https://media.cashback.marketing/thumbnails/events/unimack-day-1-2-1-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/unimack-day-1-2_1_1.mp4' },
+  { id: 521, poster: 'https://media.cashback.marketing/thumbnails/events/copy-of-final-menshawy-3.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/Copy%20of%20Final%20Menshawy%203.mp4' },
+  { id: 522, poster: 'https://media.cashback.marketing/thumbnails/events/event-1.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/Event%201.mp4' },
+  { id: 523, poster: 'https://media.cashback.marketing/thumbnails/events/mini-koshk-reel.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/Mini%20Koshk%20reel%20.mp4' },
+  { id: 524, poster: 'https://media.cashback.marketing/thumbnails/events/point-gym-event.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/Point%20GYM%20Event.mp4' },
+  { id: 525, poster: 'https://media.cashback.marketing/thumbnails/events/event-reel-cashback-m.webp', category: 'Events', src: 'https://media.cashback.marketing/videos/events/event%20reel%20cashback%20M.mp4' },
 
   // Restaurants
   { id: 701, poster: 'https://media.cashback.marketing/thumbnails/restaurant/treee.webp', category: 'Restaurants', src: 'https://media.cashback.marketing/videos/restaurant/treee.mp4' },
@@ -126,6 +131,8 @@ export const videos = [
   { id: 1302, poster: 'https://media.cashback.marketing/thumbnails/cafes/kanto-cafe-2.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/Kanto%20Cafe%202.mp4' },
   { id: 1303, poster: 'https://media.cashback.marketing/thumbnails/cafes/kanto-cafe.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/Kanto%20Cafe.MP4' },
   { id: 1304, poster: 'https://media.cashback.marketing/thumbnails/cafes/swell-lake.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/SWELL%20LAKE.mp4' },
+  { id: 1305, poster: 'https://media.cashback.marketing/thumbnails/cafes/cafe-1305.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/%D9%85%D8%B4%20%D8%A8%D9%86%D8%AA%D8%AD%D8%AF%D9%91%D9%89%20%D8%AD%D8%AF%E2%80%A6%20%F0%9F%91%80%D8%A5%D8%AD%D9%86%D8%A7%20%D8%A8%D9%86%D8%AA%D8%AD%D8%AF%D9%91%D9%89%20%D8%A7%D9%84%D9%85%D9%84%D9%84%20%F0%9F%98%8E%F0%9F%94%A5%23%D9%83%D8%A7%D8%B4_%D8%A8%D8%A7%D9%83%20%23%D8%AA%D8%AA%D8%AD%D8%AF%D9%89_%D8%A7%D9%84%D9%85%D9%84%D9%84.mp4' },
+  { id: 1306, poster: 'https://media.cashback.marketing/thumbnails/cafes/cafe-1306.webp', category: 'Cafés', tag: 'CAFÉS', src: 'https://media.cashback.marketing/videos/cafes/Cash%20Back%20makes%20it%20too%20easy%E2%9C%A8Square%20Cafe%20%C3%97%20CashBack%20Marketing%20%F0%9F%A4%9D%23cashback.mp4' },
 
   // Grand Openings
   { id: 1401, poster: 'https://media.cashback.marketing/thumbnails/restaurant/crinkle-1.webp', category: 'Grand Openings', tag: 'GRAND OPENINGS', src: 'https://media.cashback.marketing/videos/restaurant/%D9%83%D8%B1%D9%8A%D9%86%D9%83%D9%84_1.mp4' },
