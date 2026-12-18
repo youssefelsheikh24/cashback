@@ -1,6 +1,6 @@
 import { videos } from './projects'
 
-// "Our Latest Work" carousel on the home page: ids from projects.js, in display order.
+// "Our Main Ads" carousel on the home page: ids from projects.js, in display order.
 // logo: client logo in public/latest-logos, as <logo>-dark.webp and <logo>-light.webp
 const ITEMS = [
   { id: 1601, logo: 'tk-vr' },

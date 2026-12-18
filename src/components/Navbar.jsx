@@ -44,14 +44,14 @@ export default function Navbar() {
     >
       {/* Top location strip — sits above the navbar */}
       <div className="w-full border-b border-white/10" style={{ background: 'rgb(var(--bg-rgb) / 0.9)' }}>
-        <p className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 text-center text-brand-red text-[10px] sm:text-xs tracking-[0.3em] uppercase font-medium">
+        <p className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 text-center whitespace-nowrap text-brand-red text-[clamp(8px,2.6vw,10px)] sm:text-xs tracking-[0.12em] sm:tracking-[0.3em] uppercase font-medium">
           <Orn name="snowflake" motion="spin" className="xmas-inline w-3 sm:w-3.5 me-2 sm:me-3 -mt-0.5" />
           {t('Creative Studio · Fayoum & Cairo, Egypt', 'استوديو إبداعي · الفيوم والقاهرة، مصر')}
           <Orn name="snowflake" motion="spin" delay={0.6} className="xmas-inline w-3 sm:w-3.5 ms-2 sm:ms-3 -mt-0.5" />
         </p>
       </div>
 
-      <div className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between transition-all duration-300 ${scrolled ? 'py-3' : 'py-5'}`}>
+      <div className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between transition-all duration-300 ${scrolled ? 'py-3' : 'py-3 sm:py-5'}`}>
         {/* Logo — swaps to the Studio logo while on the /studio page */}
         <Link to="/" className="relative flex items-center group">
           {isStudio ? (

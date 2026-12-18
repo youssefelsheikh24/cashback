@@ -117,7 +117,7 @@ export default function Portfolio() {
   return (
     <div>
       {/* Header */}
-      <section className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20 px-4 sm:px-6 text-center" style={{ background: 'linear-gradient(180deg, rgb(var(--surface-rgb)) 0%, rgb(var(--bg-rgb)) 100%)' }}>
+      <section className="relative overflow-hidden pt-36 pb-14 sm:pt-44 sm:pb-20 px-4 sm:px-6 text-center" style={{ background: 'linear-gradient(180deg, rgb(var(--surface-rgb)) 0%, rgb(var(--bg-rgb)) 100%)' }}>
         {/* Christmas: gingerbread man and tree flanking the title */}
         <Glow className="xmas-soft-glow" particles={6} />
         <Orn name="gingerbread-santa" motion="float" className="left-3 bottom-4 w-10 sm:left-[7%] sm:bottom-auto sm:top-[42%] sm:w-16 lg:w-20" />

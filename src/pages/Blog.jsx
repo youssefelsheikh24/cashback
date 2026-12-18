@@ -38,7 +38,7 @@ export default function Blog() {
 
   return (
     <div>
-      <section className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20 px-4 sm:px-6" style={{ background: 'linear-gradient(180deg,rgb(var(--surface-rgb)) 0%,rgb(var(--bg-rgb)) 100%)' }}>
+      <section className="relative overflow-hidden pt-36 pb-14 sm:pt-44 sm:pb-20 px-4 sm:px-6" style={{ background: 'linear-gradient(180deg,rgb(var(--surface-rgb)) 0%,rgb(var(--bg-rgb)) 100%)' }}>
         {/* Christmas: hanging candy cane, gingerbread and snowflake */}
         <Hang name="candy-cane" len={150} className="hidden md:block right-[10%] w-12" />
         <Orn name="gingerbread-santa" motion="float" delay={0.2} className="hidden md:block right-[22%] bottom-10 w-16" />

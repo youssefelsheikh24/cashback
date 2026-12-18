@@ -83,7 +83,7 @@ export default function Home() {
     <div>
       {/* ─── HERO ─────────────────────────────────────────────── */}
       {/* Hero stays cinematic (dark overlay + white text) in both themes */}
-      <section className="relative min-h-screen min-h-[100dvh] flex flex-col justify-between overflow-hidden pt-28 sm:pt-36 pb-10 sm:pb-16" style={{ ['--bg-rgb']: '13 13 13', ['--fg-rgb']: '255 255 255' }}>
+      <section className="relative min-h-screen supports-[height:100svh]:min-h-[100svh] flex flex-col justify-between overflow-hidden pt-36 sm:pt-[168px] pb-10 sm:pb-16" style={{ ['--bg-rgb']: '13 13 13', ['--fg-rgb']: '255 255 255' }}>
         {/* Background video */}
         <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
           {/* Desktop / Landscape video */}
@@ -128,10 +128,10 @@ export default function Home() {
           <Orn name="baubles" motion="sway" delay={0.6} className="hidden xl:block right-[16%] top-[70px] w-[104px]" />
           <Hang name="golden-bells" len={175} delay={1.3} className="hidden sm:block right-[6%] w-[70px] lg:w-[86px]" />
           {/* Floating candy cane */}
-          <Orn name="candy-cane" motion="float" delay={0.4} className="right-[27%] top-[50%] sm:right-[26%] sm:top-[52%] lg:top-[56%] w-[34px] sm:w-[48px] lg:w-[58px]" style={{ rotate: '-14deg' }} />
+          <Orn name="candy-cane" motion="float" delay={0.4} className="right-[27%] top-[max(50%,304px)] sm:right-[26%] sm:top-[52%] lg:top-[56%] w-[34px] sm:w-[48px] lg:w-[58px]" style={{ rotate: '-14deg' }} />
           {/* Nutcracker standing guard on the right. From lg up its width is capped at 16vh so on
               short laptop screens it stays below the hanging baubles and navbar lights. */}
-          <Orn name="nutcracker-soldier" motion="none" delay={0.2} className="right-4 top-[44%] w-[72px] sm:right-[5%] sm:top-auto sm:bottom-[26%] sm:w-[104px] md:bottom-auto md:top-[40%] md:w-[118px] lg:top-auto lg:bottom-[9%] lg:right-[4%] lg:w-[min(150px,16vh)] xl:right-[11%] xl:w-[min(168px,16vh)]" />
+          <Orn name="nutcracker-soldier" motion="none" delay={0.2} className="right-4 top-[max(44%,304px)] w-[clamp(40px,calc(26vh-114px),72px)] sm:right-[5%] sm:top-auto sm:bottom-[26%] sm:w-[104px] md:bottom-auto md:top-[40%] md:w-[118px] lg:top-auto lg:bottom-[9%] lg:right-[4%] lg:w-[min(150px,16vh)] xl:right-[11%] xl:w-[min(168px,16vh)]" />
           {/* Christmas tree in the bottom-right corner */}
           <Orn name="christmas-tree" motion="none" delay={0.5} className="right-[104px] top-[56%] w-[50px] sm:hidden xl:block xl:right-[3%] xl:top-auto xl:bottom-[6%] xl:w-[112px]" />
           {/* Gift bow tucked by the tree */}

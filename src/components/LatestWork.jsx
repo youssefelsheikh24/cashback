@@ -164,7 +164,7 @@ export default function LatestWork() {
 
   return (
     <section
-      aria-label={t('Our Latest Work', 'أحدث أعمالنا')}
+      aria-label={t('Our Main Ads', 'إعلاناتنا الرئيسية')}
       aria-roledescription="carousel"
       className="relative overflow-hidden py-14 sm:py-20"
     >
@@ -172,7 +172,7 @@ export default function LatestWork() {
         <Orn name="reindeer" motion="bob" className="hidden sm:block left-[16%] -top-4 w-14" />
         <Orn name="candy-cane-stripe" motion="sway" delay={0.2} className="hidden sm:block right-[17%] -top-3 w-9" />
         <h2 className="font-bebas text-4xl sm:text-5xl text-white">
-          {t(<>OUR LATEST <span className="text-brand-red">WORK</span></>, <>أحدث <span className="text-brand-red">أعمالنا</span></>)}
+          {t(<>OUR MAIN <span className="text-brand-red">ADS</span></>, <>إعلاناتنا <span className="text-brand-red">الرئيسية</span></>)}
         </h2>
       </div>
 

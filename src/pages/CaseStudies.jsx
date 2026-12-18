@@ -32,7 +32,7 @@ export default function CaseStudies() {
   const revealRef = useReveal()
   return (
     <div>
-      <section className="relative overflow-hidden pt-36 pb-24 px-4 sm:px-6" style={{ background: 'linear-gradient(180deg,rgb(var(--surface-rgb)) 0%,rgb(var(--bg-rgb)) 100%)' }}>
+      <section className="relative overflow-hidden pt-36 sm:pt-44 pb-24 px-4 sm:px-6" style={{ background: 'linear-gradient(180deg,rgb(var(--surface-rgb)) 0%,rgb(var(--bg-rgb)) 100%)' }}>
         {/* Christmas: bells, nutcracker and tree on the right */}
         <Hang name="golden-bells" len={170} className="hidden md:block right-[26%] w-20" />
         <Orn name="nutcracker-soldier" motion="none" className="hidden lg:block right-[10%] bottom-0 w-[110px]" />

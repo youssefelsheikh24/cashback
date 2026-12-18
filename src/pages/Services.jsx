@@ -62,7 +62,7 @@ export default function Services() {
   return (
     <div>
       {/* Header */}
-      <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-28 px-4 sm:px-6 overflow-hidden" style={{ background: 'linear-gradient(135deg, rgb(var(--surface-rgb)) 0%, rgb(var(--bg-rgb)) 60%)' }}>
+      <section className="relative pt-36 pb-16 sm:pt-44 sm:pb-28 px-4 sm:px-6 overflow-hidden" style={{ background: 'linear-gradient(135deg, rgb(var(--surface-rgb)) 0%, rgb(var(--bg-rgb)) 60%)' }}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(212,175,55,0.15) 40px, rgba(212,175,55,0.15) 41px)' }} />
         {/* Christmas: nutcracker and hanging bells on the right of the header */}
         <Glow className="xmas-soft-glow" particles={6} />

@@ -25,7 +25,7 @@ export default function Team() {
   const revealRef = useReveal()
   return (
     <div>
-      <section className="pt-28 pb-16 sm:pt-36 sm:pb-28 px-4 sm:px-6 text-center relative overflow-hidden" style={{ background: 'linear-gradient(180deg,rgb(var(--surface-rgb)) 0%,rgb(var(--bg-rgb)) 100%)' }}>
+      <section className="pt-36 pb-16 sm:pt-44 sm:pb-28 px-4 sm:px-6 text-center relative overflow-hidden" style={{ background: 'linear-gradient(180deg,rgb(var(--surface-rgb)) 0%,rgb(var(--bg-rgb)) 100%)' }}>
         <div className="absolute inset-0 opacity-5" style={{ background: 'radial-gradient(circle at 50% 50%, rgb(var(--accent-rgb)) 0%, transparent 70%)' }} />
         <div className="relative z-10">
           <p className="text-brand-red text-[10px] tracking-[0.5em] uppercase mb-4">{t('The Movement', 'الحركة')}</p>

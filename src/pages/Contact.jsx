@@ -85,7 +85,7 @@ export default function Contact() {
   return (
     <div>
       {/* Header */}
-      <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 text-center" style={{ background: 'linear-gradient(180deg, rgb(var(--surface-rgb)) 0%, rgb(var(--bg-rgb)) 100%)' }}>
+      <section className="relative overflow-hidden pt-36 pb-16 sm:pt-44 sm:pb-24 px-4 sm:px-6 text-center" style={{ background: 'linear-gradient(180deg, rgb(var(--surface-rgb)) 0%, rgb(var(--bg-rgb)) 100%)' }}>
         {/* Christmas: hanging bells and a candy cane framing the headline */}
         <Glow className="xmas-soft-glow" particles={6} />
         <Hang name="golden-bells" len={160} className="hidden xl:block right-[4%] w-20" />

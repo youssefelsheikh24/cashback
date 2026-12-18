@@ -12,6 +12,7 @@ import Contact from './pages/Contact'
 import Blog from './pages/Blog'
 import Studio from './pages/Studio'
 import { Snowfall } from './christmas/Xmas'
+import Intro from './christmas/Intro'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -22,6 +23,7 @@ function ScrollToTop() {
 function Layout() {
   return (
     <>
+      <Intro />
       <ScrollToTop />
       <Navbar />
       <SideBar />
