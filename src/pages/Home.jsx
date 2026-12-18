@@ -26,18 +26,40 @@ export default function Home() {
   const catVideos = videos.filter(v => v.category === activeCat)
   const mainVideo = catVideos[0]
 
-  // Force autoplay on both background videos
+  // Only the hero video this screen shows is downloaded (640px = Tailwind sm)
+  const [wide, setWide] = useState(() => window.matchMedia('(min-width: 640px)').matches)
   useEffect(() => {
-    const playVideo = (ref) => {
-      if (ref.current) {
-        ref.current.muted = true
-        ref.current.defaultMuted = true
-        ref.current.play().catch(() => {})
-      }
-    }
-    playVideo(desktopVideoRef)
-    playVideo(mobileVideoRef)
+    const mq = window.matchMedia('(min-width: 640px)')
+    const onChange = () => setWide(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
   }, [])
+
+  // Play the visible hero video, and pause it once scrolled past so the videos
+  // further down get the whole connection
+  useEffect(() => {
+    const shown = wide ? desktopVideoRef.current : mobileVideoRef.current
+    const hidden = wide ? mobileVideoRef.current : desktopVideoRef.current
+    hidden?.pause()
+    if (!shown) return
+    shown.muted = true
+    shown.defaultMuted = true
+    let on = null
+    const update = () => {
+      const next = shown.getBoundingClientRect().bottom > 0
+      if (next === on) return
+      on = next
+      if (on) shown.play().catch(() => {})
+      else shown.pause()
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [wide])
 
   // Parallax on hero text
   useEffect(() => {
@@ -67,7 +89,7 @@ export default function Home() {
           {/* Desktop / Landscape video */}
           <video
             ref={desktopVideoRef}
-            src="https://media.cashback.marketing/videos/hero-section/hero-cashback.mp4"
+            src={wide ? 'https://media.cashback.marketing/videos/hero-section/hero-cashback.mp4' : undefined}
             autoPlay
             muted
             loop
@@ -80,7 +102,7 @@ export default function Home() {
           {/* Mobile video */}
           <video
             ref={mobileVideoRef}
-            src="https://media.cashback.marketing/videos/hero-section/logomotion_16x9_nocrop.mp4"
+            src={wide ? undefined : 'https://media.cashback.marketing/videos/hero-section/logomotion_16x9_nocrop.mp4'}
             autoPlay
             muted
             loop

@@ -27,7 +27,8 @@ export default function LatestWork() {
   const [muted, setMuted] = useState(true)
   const [playing, setPlaying] = useState(false)
   const [inView, setInView] = useState(false)
-  const [seen, setSeen] = useState(false) // no video is downloaded until the section is reached
+  const [seen, setSeen] = useState(false) // no video is downloaded until the section is near
+  const [loading, setLoading] = useState(false)
   const trackRef = useRef(null)
   const videoRef = useRef(null)
   const barRef = useRef(null)
@@ -43,26 +44,62 @@ export default function LatestWork() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) userPaused.current = true
   }, [])
 
+  // Measured on scroll as well as by the observer: some browsers deliver observer
+  // callbacks late or not at all, and then the video would never load.
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => {
-      setInView(e.isIntersecting)
-      if (e.isIntersecting) setSeen(true)
-    }, { threshold: 0.35 })
+    const check = () => {
+      const r = trackRef.current.getBoundingClientRect()
+      const vh = window.innerHeight
+      const shown = Math.min(r.bottom, vh) - Math.max(r.top, 0)
+      if (r.top < vh * 1.5 && r.bottom > -vh * 0.5) setSeen(true)
+      setInView(shown >= Math.min(r.height, vh) * 0.35)
+    }
+    const io = new IntersectionObserver(check, { threshold: [0, 0.35, 0.7] })
     io.observe(trackRef.current)
-    return () => io.disconnect()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    check()
+    return () => {
+      io.disconnect()
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
   }, [])
 
-  // Play the centre video while the section is on screen, pause it otherwise
-  useEffect(() => {
+  const play = useCallback(() => {
     const v = videoRef.current
     if (!v) return
-    if (!inView) { v.pause(); return }
-    if (userPaused.current) return
+    if (v.error) v.load() // a failed download gets a fresh try
     v.play().catch(err => {
       // The browser refused to start with sound: carry on muted
       if (err.name === 'NotAllowedError' && !v.muted) { v.muted = true; setMuted(true); v.play().catch(() => {}) }
     })
-  }, [active, inView, seen])
+  }, [])
+
+  // Play the centre video while the section is on screen, pause it otherwise
+  useEffect(() => {
+    if (!inView) videoRef.current?.pause()
+    else if (!userPaused.current) play()
+  }, [active, inView, seen, play])
+
+  // A video that was swiped away keeps downloading in the background unless it is
+  // emptied, which would starve the next one on a slow connection.
+  useEffect(() => {
+    const v = videoRef.current
+    return () => {
+      if (!v || v.isConnected) return
+      v.pause()
+      v.removeAttribute('src')
+      v.load()
+    }
+  }, [active, seen])
+
+  // Browsers may pause a video in a background tab: carry on when the visitor returns
+  useEffect(() => {
+    const onVisible = () => { if (!document.hidden && inView && !userPaused.current) play() }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [inView, play])
 
   // Sideways trackpad / wheel scrolling. One gesture moves one video; vertical
   // scrolling is left alone so the page still scrolls normally.
@@ -110,9 +147,9 @@ export default function LatestWork() {
 
   const togglePlay = () => {
     const v = videoRef.current
-    if (!v) return
+    if (!v) { userPaused.current = false; setSeen(true); setInView(true); return }
     userPaused.current = !v.paused
-    if (v.paused) v.play().catch(() => {})
+    if (v.paused) play()
     else v.pause()
   }
   const toggleSound = () => {
@@ -176,11 +213,14 @@ export default function LatestWork() {
                   poster={w.poster}
                   muted={muted}
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   controlsList="nodownload noremoteplayback"
                   disablePictureInPicture
-                  onPlay={() => setPlaying(true)}
-                  onPause={() => setPlaying(false)}
+                  onPlay={e => { setPlaying(true); setLoading(e.currentTarget.readyState < 3) }}
+                  onPause={e => { if (e.currentTarget === videoRef.current) { setPlaying(false); setLoading(false) } }}
+                  onWaiting={() => setLoading(true)}
+                  onPlaying={() => setLoading(false)}
+                  onError={e => { if (e.currentTarget === videoRef.current) { setPlaying(false); setLoading(false) } }}
                   onEnded={() => step(1)}
                   onTimeUpdate={e => {
                     const v = e.currentTarget
@@ -197,6 +237,9 @@ export default function LatestWork() {
                     aria-label={`${playing ? t('Pause', 'إيقاف') : t('Play', 'تشغيل')} ${w.title}`}
                     className="absolute inset-0 w-full h-full flex items-center justify-center cursor-[inherit]"
                   >
+                    {playing && loading && (
+                      <span role="status" aria-label={t('Loading', 'جارٍ التحميل')} className="w-12 h-12 rounded-full border-4 border-[rgba(255,255,255,0.3)] border-t-[#fff] animate-spin" />
+                    )}
                     {!playing && (
                       <span className="w-16 h-16 rounded-full bg-[rgba(0,0,0,0.55)] border-2 border-[#fff] text-[#fff] flex items-center justify-center">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-1" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3" /></svg>
@@ -231,13 +274,29 @@ export default function LatestWork() {
         })}
       </div>
 
-      <div dir="ltr" className="mt-6 flex items-center justify-center gap-5">
+      <div dir="ltr" className="mt-6 flex items-center justify-center gap-2 sm:gap-6">
         <button type="button" onClick={() => step(-1)} aria-label={t('Previous video', 'الفيديو السابق')} className={`${roundBtn} border border-white/20 text-white hover:border-brand-red hover:text-brand-red`}>
           <Chevron left />
         </button>
-        <div className="min-w-[9rem] text-center">
-          <p aria-live="polite" dir="auto" className="text-sm font-semibold text-white">{latestWork[active].title}</p>
-          <div className="flex justify-center mt-1">
+        <div className="text-center">
+          <p aria-live="polite" dir="auto" className="sr-only">CashBack × {latestWork[active].title}</p>
+          {/* CashBack and the × stay put; only the client logo changes with the video */}
+          <div aria-hidden="true" className="flex items-center justify-center gap-2 sm:gap-5">
+            <div className="w-24 sm:w-40 h-16 sm:h-20 flex items-center justify-end">
+              <img src="/logo-white.png" alt="" draggable="false" className="logo-dark max-w-full max-h-full object-contain" />
+              <img src="/logo.png" alt="" draggable="false" className="logo-light max-w-full max-h-full object-contain" />
+            </div>
+            <span className="text-2xl sm:text-3xl font-light leading-none text-brand-red">×</span>
+            <div className="relative w-24 sm:w-40 h-16 sm:h-20">
+              {latestWork.map((w, i) => (
+                <div key={w.id} className={`absolute inset-0 flex items-center justify-start transition-opacity duration-500 motion-reduce:transition-none ${i === active ? 'opacity-100' : 'opacity-0'}`}>
+                  <img src={`/latest-logos/${w.logo}-dark.webp`} alt="" draggable="false" className="logo-dark max-w-full max-h-full object-contain" />
+                  <img src={`/latest-logos/${w.logo}-light.webp`} alt="" draggable="false" className="logo-light max-w-full max-h-full object-contain" />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="flex justify-center mt-2">
             {latestWork.map((w, i) => (
               <button key={w.id} type="button" onClick={() => goTo(i)} aria-label={`${t('Show', 'عرض')} ${w.title}`} aria-current={i === active} className="h-6 px-1 flex items-center">
                 <span className={`block h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-brand-red' : 'w-1.5 bg-white/30'}`} />
