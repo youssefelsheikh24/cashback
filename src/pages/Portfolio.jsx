@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { videos, categories, categoriesAr, thumbUrl } from '../data/projects'
 import VideoCard from '../components/VideoCard'
 import { useLang } from '../i18n/LanguageContext'
+import { Orn, Hang, Glow } from '../christmas/Xmas'
 
 export default function Portfolio() {
   const { t } = useLang()
@@ -74,6 +75,7 @@ export default function Portfolio() {
   }
 
   const featuredAllCategories = [
+    'Main Ads',
     'Commercial',
     'Automotive',
     'Real Estate',
@@ -115,8 +117,14 @@ export default function Portfolio() {
   return (
     <div>
       {/* Header */}
-      <section className="pt-28 pb-14 sm:pt-36 sm:pb-20 px-4 sm:px-6 text-center" style={{ background: 'linear-gradient(180deg, rgb(var(--surface-rgb)) 0%, rgb(var(--bg-rgb)) 100%)' }}>
-        <p className="text-brand-red text-[10px] tracking-[0.5em] uppercase mb-4">{t('Our Work', 'أعمالنا')}</p>
+      <section className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20 px-4 sm:px-6 text-center" style={{ background: 'linear-gradient(180deg, rgb(var(--surface-rgb)) 0%, rgb(var(--bg-rgb)) 100%)' }}>
+        {/* Christmas: gingerbread man and tree flanking the title */}
+        <Glow className="xmas-soft-glow" particles={6} />
+        <Orn name="gingerbread-santa" motion="float" className="left-3 bottom-4 w-10 sm:left-[7%] sm:bottom-auto sm:top-[42%] sm:w-16 lg:w-20" />
+        <Orn name="christmas-tree" motion="none" delay={0.2} className="right-3 bottom-4 w-8 sm:right-[7%] sm:bottom-auto sm:top-[40%] sm:w-14 lg:w-16" />
+        <Hang name="snowflake" len={110} delay={0.8} className="hidden md:block left-[20%] w-10" />
+        <Orn name="baubles" motion="sway" delay={0.4} className="hidden lg:block right-[22%] top-[84px] w-16" />
+        <p className="relative z-10 text-brand-red text-[10px] tracking-[0.5em] uppercase mb-4">{t('Our Work', 'أعمالنا')}</p>
         <h1 className="font-bebas text-6xl sm:text-8xl text-white mb-4">
           {t(<>SELECTED <span className="text-brand-red">WORKS</span></>, <>أعمال <span className="text-brand-red">مختارة</span></>)}
         </h1>
@@ -208,7 +216,7 @@ export default function Portfolio() {
         <div className="transition-opacity duration-300" style={{ opacity: visible ? 1 : 0 }}>
           {active === 'All' ? (
             <div className="space-y-16">
-              {featuredAllCategories.map(cat => {
+              {featuredAllCategories.map((cat, ci) => {
                 const catVids = videos.filter(v => v.category === cat).slice(0, 3)
                 if (catVids.length === 0) return null
                 return (
@@ -232,8 +240,12 @@ export default function Portfolio() {
                     </div>
 
                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {catVids.map(video => (
-                        <VideoCard key={video.id} video={video} />
+                      {catVids.map((video, vi) => (
+                        <div key={video.id} className="relative">
+                          <VideoCard video={video} />
+                          {/* Christmas: one ornament peeking over a corner of the first card per category */}
+                          {vi === 0 && <CardOrn i={ci} />}
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -246,9 +258,11 @@ export default function Portfolio() {
                 {filtered.map((video, i) => (
                   <div
                     key={video.id}
+                    className="relative"
                     style={{ transitionDelay: `${i * 60}ms`, transform: visible ? 'translateY(0)' : 'translateY(20px)', opacity: visible ? 1 : 0, transition: 'all 0.4s ease' }}
                   >
                     <VideoCard video={video} />
+                    {i % 4 === 0 && <CardOrn i={i / 4} />}
                   </div>
                 ))}
               </div>
@@ -267,7 +281,11 @@ export default function Portfolio() {
 
 
       {/* CTA */}
-      <section className="py-14 sm:py-20 px-4 text-center">
+      <section className="relative overflow-hidden py-14 sm:py-20 px-4 text-center">
+        <Hang name="golden-bells" len={36} className="left-[8%] sm:left-[18%] w-12 sm:w-16" />
+        <Hang name="candy-cane" len={24} delay={1} className="right-[9%] sm:right-[19%] w-7 sm:w-9" />
+        <Orn name="reindeer" motion="bob" delay={0.3} className="hidden lg:block right-[5%] bottom-0 w-20" />
+        <Orn name="candy-cane-stripe" motion="float" delay={0.5} className="hidden lg:block left-[6%] bottom-8 w-10" style={{ rotate: '-12deg' }} />
         <h2 className="font-bebas text-5xl text-white mb-4">
           {t(<>READY TO <span className="text-brand-red">COLLABORATE?</span></>, <>جاهز <span className="text-brand-red">للتعاون؟</span></>)}
         </h2>
@@ -276,4 +294,16 @@ export default function Portfolio() {
       </section>
     </div>
   )
+}
+
+// Christmas: gingerbread / tree ornaments that sit on the card's outer top
+// corner (towards the gap between cards), mostly outside it, so the
+// thumbnail and the category heading stay clear.
+const CARD_ORNS = [
+  { name: 'gingerbread-santa', motion: 'float', cls: '-top-5 sm:-top-7 -right-4 rtl:right-auto rtl:-left-4 w-11 sm:w-12', rot: '12deg' },
+  { name: 'christmas-tree', motion: 'bob', cls: '-top-5 sm:-top-9 -right-3 rtl:right-auto rtl:-left-3 w-9 sm:w-10', rot: '6deg' },
+]
+function CardOrn({ i }) {
+  const o = CARD_ORNS[i % CARD_ORNS.length]
+  return <Orn name={o.name} motion={o.motion} className={o.cls} style={{ zIndex: 31, rotate: o.rot }} />
 }

@@ -3,6 +3,7 @@ import { stats } from '../data/projects'
 import useReveal from '../hooks/useReveal'
 import { useLang } from '../i18n/LanguageContext'
 import Counter from '../components/Counter'
+import { Orn, Hang, Glow } from '../christmas/Xmas'
 
 const departments = [
   {
@@ -63,6 +64,11 @@ export default function Services() {
       {/* Header */}
       <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-28 px-4 sm:px-6 overflow-hidden" style={{ background: 'linear-gradient(135deg, rgb(var(--surface-rgb)) 0%, rgb(var(--bg-rgb)) 60%)' }}>
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(212,175,55,0.15) 40px, rgba(212,175,55,0.15) 41px)' }} />
+        {/* Christmas: nutcracker and hanging bells on the right of the header */}
+        <Glow className="xmas-soft-glow" particles={6} />
+        <Hang name="golden-bells" len={150} className="right-[6%] lg:right-[30%] w-12 sm:w-16 lg:w-20" />
+        <Orn name="nutcracker-soldier" motion="none" className="hidden lg:block right-[9%] bottom-0 w-[110px] xl:w-[128px]" />
+        <Orn name="snowflake" motion="spin" delay={0.4} className="hidden lg:block right-[22%] bottom-[18%] w-12" />
         <div className="max-w-7xl mx-auto relative z-10">
           <p className="text-brand-red text-[10px] tracking-[0.5em] uppercase mb-4">{t('Capabilities', 'إمكاناتنا')}</p>
           <h1 className="font-bebas text-6xl sm:text-8xl text-white mb-6 leading-none">
@@ -80,9 +86,17 @@ export default function Services() {
           {departments.map((d, i) => (
             <div
               key={d.title}
-              className="reveal card-hover p-6 sm:p-8 border border-white/8 group"
+              className="reveal card-hover relative p-6 sm:p-8 border border-white/8 group"
               style={{ background: 'rgb(var(--surface-rgb))' }}
             >
+              {/* Christmas: a different ornament on each card's corner */}
+              <Orn
+                name={['bow', 'golden-bells', 'candy-cane'][i % 3]}
+                motion={['bob', 'sway', 'float'][i % 3]}
+                delay={0.15 * i}
+                className={['-top-5 -right-3 w-14', '-top-6 -right-3 w-14', '-top-8 right-3 w-8'][i % 3] + ' rtl:right-auto rtl:-left-3'}
+                style={{ rotate: ['12deg', '0deg', '18deg'][i % 3] }}
+              />
               <div className="text-brand-gray group-hover:text-brand-red transition-colors duration-300 mb-6">
                 {d.icon}
               </div>
@@ -104,7 +118,10 @@ export default function Services() {
       </section>
 
       {/* Stats */}
-      <section className="py-14 sm:py-20 px-4 sm:px-6" style={{ background: 'rgb(var(--bg2-rgb))', borderTop: '1px solid rgb(var(--fg-rgb) / 0.06)' }}>
+      <section className="relative py-14 sm:py-20 px-4 sm:px-6" style={{ background: 'rgb(var(--bg2-rgb))', borderTop: '1px solid rgb(var(--fg-rgb) / 0.06)' }}>
+        {/* Christmas: baubles hanging from the top edge, plaid bow on the far side */}
+        <Orn name="baubles" motion="sway" className="hidden md:block top-0 left-[2%] w-12 lg:w-14" />
+        <Orn name="plaid-bow" motion="bob" delay={0.2} className="hidden md:block top-3 right-[2%] w-12 lg:w-14" style={{ rotate: '10deg' }} />
         <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
           {stats.map(s => (
             <div key={s.label} className="border border-white/6 py-10 px-4 rounded-2xl" style={{ background: 'rgb(var(--surface-rgb))' }}>
@@ -116,7 +133,10 @@ export default function Services() {
       </section>
 
       {/* Process */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+        {/* Christmas: gingerbread and tree beside the methodology heading */}
+        <Orn name="gingerbread-santa" motion="float" className="hidden md:block top-16 right-[14%] w-14" />
+        <Orn name="christmas-tree" motion="bob" delay={0.3} className="hidden md:block top-16 left-[14%] w-11" />
         <div className="text-center mb-12 sm:mb-16">
           <p className="text-brand-red text-[10px] tracking-[0.4em] uppercase mb-3">{t('How We Work', 'كيف نعمل')}</p>
           <h2 className="font-bebas text-5xl text-white">{t('THE METHODOLOGY', 'منهجية العمل')}</h2>
@@ -137,7 +157,9 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="py-16 px-4 text-center" style={{ background: 'rgb(var(--surface2-rgb))' }}>
+      <section className="relative py-16 px-4 text-center" style={{ background: 'rgb(var(--surface2-rgb))' }}>
+        <Orn name="candy-cane-stripe" motion="sway" className="hidden sm:block left-[22%] top-[22%] w-9" style={{ rotate: '-14deg' }} />
+        <Orn name="snowflake" motion="spin" delay={0.3} className="hidden sm:block right-[22%] top-[34%] w-10" />
         <Link to="/contact" className="btn-primary inline-block px-12 py-4">{t('Start a Project', 'ابدأ مشروعًا')}</Link>
       </section>
     </div>

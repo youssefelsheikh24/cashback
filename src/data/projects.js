@@ -1,6 +1,12 @@
 // Projects data — clean MP4 sources and category definitions
 
 export const videos = [
+  // Main Ads (also shown in the home page "Our Latest Work" carousel)
+  { id: 1601, title: 'TK-VR', poster: 'https://media.cashback.marketing/thumbnails/main/tk-vr.webp', category: 'Main Ads', tag: 'MAIN ADS', src: 'https://media.cashback.marketing/videos/main-ads/Forget%20Reality%20.%20Enter%20the%20Game%20%F0%9F%8E%AECashBack%20X%20TK-Vr%F0%9F%94%A5%F0%9F%95%B9%EF%B8%8F.mp4' },
+  { id: 1602, title: 'Café Chantée', poster: 'https://media.cashback.marketing/thumbnails/main/cafe-chantee.webp', category: 'Main Ads', tag: 'MAIN ADS', src: 'https://media.cashback.marketing/videos/main-ads/Halloween%20vibes%20at%20Caf%C3%A9%20Chant%C3%A9e%20Produced%20By%20CashBack%20%E2%9D%A3%EF%B8%8F.mp4' },
+  { id: 1603, title: 'VM', poster: 'https://media.cashback.marketing/thumbnails/main/vm.webp', category: 'Main Ads', tag: 'MAIN ADS', src: 'https://media.cashback.marketing/videos/main-ads/%D8%B7%D9%82%D9%85%D9%83%20%D9%86%D8%A7%D9%82%D8%B5%D8%9F%20VM%20%D9%8A%D9%83%D9%85%D9%84%D9%87!%20%F0%9F%94%A5%D9%85%D8%B3%D8%AA%D9%86%D9%8A%D9%8A%D9%86%D9%83%20%D9%81%D9%8A%20%D9%81%D8%B1%D9%88%D8%B9%D9%86%D8%A7%20%D8%AA%D9%83%D9%85%D9%84%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%8A%D9%84%D9%83%20%D9%88%D8%AA%D8%B3%D8%AA%D9%81%D9%8A%D8%AF%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3%20%D9%88%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D8%A8%D8%AA%20%D8%A7%D9%84%D8%AC%D8%A7%D9%8A%D9%8A%D9%86.mp4' },
+  { id: 1604, title: 'Drip Drop', poster: 'https://media.cashback.marketing/thumbnails/main/drip-drop.webp', category: 'Main Ads', tag: 'MAIN ADS', src: 'https://media.cashback.marketing/videos/main-ads/%E2%81%A8_%D8%A7%D9%84%D9%85%D8%B2%D8%A7%D8%AF%20%D8%A8%D8%AF%D8%A3%20%D9%85%D9%86%20%D8%AF%D9%84%D9%88%D9%82%D8%AA%D9%8A..%20%D9%88%D8%A7%D9%84%D8%AC%D9%88%D8%A7%D9%8A%D8%B2%20%D9%85%D8%B3%D8%AA%D9%86%D9%8A%D8%A9%20%D8%A3%D8%B5%D8%AD%D8%A7%D8%A8%D9%87%D8%A7!%20%F0%9F%91%80%F0%9F%94%A5Cash%20Back%20X%20Drip%20Drop%20%D8%B9%D8%A7%D9%85%D9%84%D9%8A%D9%86%D9%84%D9%83%D9%85%20%D9%85%D8%B2%D8%A7%D8%AF%20%D8%AD%D9%82%D9%8A%D9%82%D9%8A%20%D9%85.mp4' },
+
   // Automotive
   { id: 603, poster: 'https://media.cashback.marketing/thumbnails/automotive/Our%20Client%20DORBI.webp', category: 'Automotive', tag: 'AUTOMOTIVE', src: 'https://media.cashback.marketing/videos/automative/Our%20Client%20DORBI%20%F0%9F%8F%8E%EF%B8%8F.mp4' },
   { id: 604, poster: 'https://media.cashback.marketing/thumbnails/automotive/Our%20Client%20ALSHAHEEN.webp', category: 'Automotive', tag: 'AUTOMOTIVE', src: 'https://media.cashback.marketing/videos/automative/Our%20Client%20ALSHAHEEN.mp4' },
@@ -168,6 +174,7 @@ export const embedUrl = (v, { mute = false, loop = false } = {}) => {
 
 export const categories = [
   'All',
+  'Main Ads',
   'Commercial',
   'Automotive',
   'Real Estate',
@@ -186,6 +193,7 @@ export const categories = [
 // Arabic labels for category chips (keyed by English value).
 export const categoriesAr = {
   'All': 'الكل',
+  'Main Ads': 'الإعلانات الرئيسية',
   'Commercial': 'الإعلانات التجارية',
   'Automotive': 'السيارات',
   'Real Estate': 'العقارات',

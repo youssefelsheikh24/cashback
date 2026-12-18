@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLang } from '../i18n/LanguageContext'
+import { Orn, Lights } from '../christmas/Xmas'
 
 const links = [
   { en: 'Home', ar: 'الرئيسية', to: '/' },
@@ -44,13 +45,15 @@ export default function Navbar() {
       {/* Top location strip — sits above the navbar */}
       <div className="w-full border-b border-white/10" style={{ background: 'rgb(var(--bg-rgb) / 0.9)' }}>
         <p className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 text-center text-brand-red text-[10px] sm:text-xs tracking-[0.3em] uppercase font-medium">
+          <Orn name="snowflake" motion="spin" className="xmas-inline w-3 sm:w-3.5 me-2 sm:me-3 -mt-0.5" />
           {t('Creative Studio · Fayoum & Cairo, Egypt', 'استوديو إبداعي · الفيوم والقاهرة، مصر')}
+          <Orn name="snowflake" motion="spin" delay={0.6} className="xmas-inline w-3 sm:w-3.5 ms-2 sm:ms-3 -mt-0.5" />
         </p>
       </div>
 
       <div className={`max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between transition-all duration-300 ${scrolled ? 'py-3' : 'py-5'}`}>
         {/* Logo — swaps to the Studio logo while on the /studio page */}
-        <Link to="/" className="flex items-center group">
+        <Link to="/" className="relative flex items-center group">
           {isStudio ? (
             // Sized so the "CashBack" caps match the main logo, inside a full-height
             // container so the navbar bar height stays identical to other pages.
@@ -80,6 +83,8 @@ export default function Navbar() {
               />
             </>
           )}
+          {/* Christmas: gift bow tied to the corner of the logo */}
+          <Orn name="bow" motion="bob" className="-top-1 -right-6 rtl:right-auto rtl:-left-6 w-8 sm:w-9" style={{ rotate: '14deg' }} />
         </Link>
 
         {/* Desktop Nav */}
@@ -137,6 +142,9 @@ export default function Navbar() {
           </button>
         </div>
       </div>
+
+      {/* Christmas: string of fairy lights along the bottom edge of the navbar */}
+      <Lights className="-bottom-4" />
 
       {/* Mobile Menu */}
       <div

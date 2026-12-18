@@ -3,6 +3,7 @@ import useReveal from '../hooks/useReveal'
 import { useLang } from '../i18n/LanguageContext'
 import { WHATSAPP_NUMBER, WhatsApp, Instagram, Facebook, TikTok } from '../data/socials'
 import ClientMarquee from '../components/ClientMarquee'
+import { Orn, Hang, Glow } from '../christmas/Xmas'
 
 export default function Contact() {
   const { t, lang } = useLang()
@@ -84,8 +85,15 @@ export default function Contact() {
   return (
     <div>
       {/* Header */}
-      <section className="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 text-center" style={{ background: 'linear-gradient(180deg, rgb(var(--surface-rgb)) 0%, rgb(var(--bg-rgb)) 100%)' }}>
-        <p className="text-brand-red text-[10px] tracking-[0.5em] uppercase mb-4">{t('Get In Touch', 'تواصل معنا')}</p>
+      <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 text-center" style={{ background: 'linear-gradient(180deg, rgb(var(--surface-rgb)) 0%, rgb(var(--bg-rgb)) 100%)' }}>
+        {/* Christmas: hanging bells and a candy cane framing the headline */}
+        <Glow className="xmas-soft-glow" particles={6} />
+        <Hang name="golden-bells" len={160} className="hidden xl:block right-[4%] w-20" />
+        <Orn name="candy-cane" motion="float" delay={0.3} className="hidden xl:block left-[5%] top-[44%] w-14" style={{ rotate: '-12deg' }} />
+        <Orn name="candy-cane" motion="float" delay={0.3} className="xl:hidden left-3 sm:left-[6%] bottom-4 w-7 sm:w-9" style={{ rotate: '-12deg' }} />
+        <Orn name="golden-bells" motion="sway" delay={0.5} className="xl:hidden right-3 sm:right-[6%] lg:right-[18%] bottom-5 w-12 sm:w-14" />
+        <Orn name="reindeer" motion="bob" delay={0.4} className="hidden lg:block right-[5%] bottom-0 w-24 xl:w-28" />
+        <p className="relative z-10 text-brand-red text-[10px] tracking-[0.5em] uppercase mb-4">{t('Get In Touch', 'تواصل معنا')}</p>
         <h1 className="font-bebas text-6xl sm:text-8xl text-white mb-4 leading-none">
           {t(<>LET'S CREATE SOMETHING <span className="text-brand-red">ICONIC.</span></>, <>لنصنع شيئًا <span className="text-brand-red">استثنائيًا.</span></>)}
         </h1>
@@ -103,7 +111,8 @@ export default function Contact() {
           
           {/* Left Column: Social Media Platforms Hub (7 Cols) */}
           <div className="lg:col-span-7 flex flex-col gap-6">
-            <div className="p-6 sm:p-8 border border-white/8 rounded-3xl h-full flex flex-col justify-between" style={{ background: 'rgb(var(--surface-rgb))' }}>
+            <div className="relative p-6 sm:p-8 border border-white/8 rounded-3xl h-full flex flex-col justify-between" style={{ background: 'rgb(var(--surface-rgb))' }}>
+              <Orn name="bow" motion="bob" className="-top-6 -left-4 rtl:left-auto rtl:-right-4 w-14 sm:w-16" style={{ rotate: '-14deg' }} />
               <div>
                 <div className="flex items-center gap-3 mb-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-brand-red animate-pulse" />
@@ -155,10 +164,14 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Direct Contact Info (5 Cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
+          <div className="relative lg:col-span-5 flex flex-col gap-6">
+            {/* Christmas: nutcracker peeking out from behind the card (placed first so the card paints over his cut edge) */}
+            <Orn name="nutcracker-peek" motion="peek" delay={0.2} className="hidden min-[1400px]:block left-full top-[30%] -ml-4 w-[60px]" style={{ zIndex: 0 }} />
             
             {/* Quick Contact Info Card */}
-            <div className="p-6 sm:p-8 border border-white/8 rounded-3xl h-full flex flex-col justify-between" style={{ background: 'rgb(var(--surface-rgb))' }}>
+            <div className="relative p-6 sm:p-8 border border-white/8 rounded-3xl h-full flex flex-col justify-between" style={{ background: 'rgb(var(--surface-rgb))' }}>
+              <Orn name="plaid-bow" motion="bob" delay={0.3} className="-top-6 -left-5 rtl:left-auto rtl:-right-5 w-14 sm:w-16" style={{ rotate: '-12deg' }} />
+              <Orn name="candy-cane" motion="sway" delay={0.2} className="-top-9 right-6 rtl:right-auto rtl:left-6 w-8 sm:w-9" style={{ rotate: '16deg' }} />
               <div>
                 <h2 className="font-bebas text-3xl sm:text-4xl text-white mb-2">{t('DIRECT CHANNELS', 'قنوات التواصل المباشرة')}</h2>
                 <p className="text-xs text-brand-gray mb-8 leading-relaxed">

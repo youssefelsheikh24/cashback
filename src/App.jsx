@@ -11,6 +11,7 @@ import Team from './pages/Team'
 import Contact from './pages/Contact'
 import Blog from './pages/Blog'
 import Studio from './pages/Studio'
+import { Snowfall } from './christmas/Xmas'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -24,6 +25,7 @@ function Layout() {
       <ScrollToTop />
       <Navbar />
       <SideBar />
+      <Snowfall />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />

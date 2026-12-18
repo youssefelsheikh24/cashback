@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../i18n/LanguageContext'
+import { Orn, Hang, Glow } from '../christmas/Xmas'
 
 const posts = [
   { id:1, cat:'BTS', date:'OCT 24, 2024',
@@ -37,8 +38,12 @@ export default function Blog() {
 
   return (
     <div>
-      <section className="pt-28 pb-14 sm:pt-36 sm:pb-20 px-4 sm:px-6" style={{ background: 'linear-gradient(180deg,rgb(var(--surface-rgb)) 0%,rgb(var(--bg-rgb)) 100%)' }}>
-        <div className="max-w-7xl mx-auto">
+      <section className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20 px-4 sm:px-6" style={{ background: 'linear-gradient(180deg,rgb(var(--surface-rgb)) 0%,rgb(var(--bg-rgb)) 100%)' }}>
+        {/* Christmas: hanging candy cane, gingerbread and snowflake */}
+        <Hang name="candy-cane" len={150} className="hidden md:block right-[10%] w-12" />
+        <Orn name="gingerbread-santa" motion="float" delay={0.2} className="hidden md:block right-[22%] bottom-10 w-16" />
+        <Orn name="snowflake" motion="spin" className="right-4 bottom-4 w-9 md:hidden" />
+        <div className="relative z-10 max-w-7xl mx-auto">
           <h1 className="font-bebas text-7xl sm:text-9xl leading-none mb-3">
             {t(<>INSIGHTS & <span className="text-brand-red">DISPATCHES</span></>, <>رؤى <span className="text-brand-red">ومقالات</span></>)}
           </h1>

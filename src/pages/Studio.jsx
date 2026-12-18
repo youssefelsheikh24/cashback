@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import useReveal from '../hooks/useReveal'
 import { socials } from '../data/socials'
 import { useLang } from '../i18n/LanguageContext'
+import { Orn, Hang, Glow } from '../christmas/Xmas'
 
 const BACKDROPS = [
   { img: '/locations/1/IMG_8545_00000_00000.png', title: 'LOCATION 01', titleAr: 'موقع ٠١' },
@@ -145,6 +146,12 @@ export default function Studio() {
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(var(--bg-rgb)/0.55) 0%, rgb(var(--bg-rgb)/0.2) 40%, rgb(var(--bg-rgb)/0.95) 100%)' }} />
         <div className="absolute inset-0 mix-blend-multiply" style={{ background: 'radial-gradient(circle at 30% 60%, rgb(var(--accent-rgb)/0.45), transparent 60%)' }} />
 
+        {/* Christmas: hanging bells, tree and gingerbread on the right of the hero */}
+        <Glow className="xmas-hero-glow" particles={8} />
+        <Hang name="golden-bells" len={190} className="hidden sm:block right-[8%] lg:right-[14%] w-16 lg:w-24" />
+        <Orn name="christmas-tree" motion="none" delay={0.2} className="hidden lg:block right-[5%] bottom-[12%] w-24 xl:w-28" />
+        <Orn name="gingerbread-santa" motion="float" delay={0.4} className="hidden lg:block right-[15%] bottom-[13%] w-16 xl:w-20" />
+        <Orn name="christmas-tree" motion="none" className="sm:hidden right-4 bottom-24 w-12" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
           <p className="text-brand-red text-[10px] sm:text-xs tracking-[0.5em] uppercase mb-5">{t('The Global Stage', 'المسرح العالمي')}</p>
           <div className="w-12 h-[3px] bg-brand-red mb-6" />
@@ -192,7 +199,9 @@ export default function Studio() {
       {/* ── Packages (EDUX, Arabic) ──────────────────────── */}
       <section className="py-24 px-4 sm:px-6" style={{ background: 'rgb(var(--bg2-rgb))' }}>
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="relative text-center mb-12">
+            <Orn name="plaid-bow" motion="bob" className="left-[4%] sm:left-[18%] top-0 w-12 sm:w-16" style={{ rotate: '-10deg' }} />
+            <Orn name="snowflake" motion="spin" delay={0.3} className="right-[4%] sm:right-[18%] top-1 w-10 sm:w-12" />
             <p className="text-brand-red text-[10px] tracking-[0.4em] uppercase mb-3">{t('Studio Rental Pricing', 'أسعار إيجار الاستوديو')}</p>
             <h2 className="font-bebas text-5xl sm:text-7xl text-white leading-none">{t('PACKAGES & PRICING', 'الباقات والأسعار')}</h2>
           </div>
@@ -227,6 +236,8 @@ export default function Studio() {
         {/* Giant watermark */}
         <span className="pointer-events-none select-none absolute -right-10 bottom-0 font-bebas text-[20rem] leading-none text-white/[0.03]">CASHB</span>
 
+        <Hang name="candy-cane" len={50} className="hidden sm:block right-[8%] w-10" />
+        <Orn name="nutcracker-soldier" motion="none" className="hidden xl:block left-[2%] bottom-6 w-20" />
         <div className="relative max-w-7xl mx-auto grid lg:grid-cols-2 gap-12">
           {/* Left — pitch */}
           <div>
