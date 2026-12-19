@@ -83,8 +83,8 @@ export default function Navbar() {
               />
             </>
           )}
-          {/* Christmas: gift bow tied to the corner of the logo */}
-          <Orn name="bow" motion="bob" className="-top-1 -right-6 rtl:right-auto rtl:-left-6 w-8 sm:w-9" style={{ rotate: '14deg' }} />
+          {/* Christmas: gift bow tied to the side of the logo, below the ® mark */}
+          <Orn name="bow" motion="bob" className={`${isStudio ? '-top-1' : 'top-4 rtl:-top-1'} -right-6 rtl:right-auto rtl:-left-6 w-8 sm:w-9`} style={{ rotate: '14deg' }} />
         </Link>
 
         {/* Desktop Nav */}
